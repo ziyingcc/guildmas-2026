@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gingerbread Village · Droid Express Stop O</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <header class="hud">
+    <div class="hud-left">
+      <span class="badge">STOP O · GUILDMAS</span>
+      <h1>Gingerbread Village</h1>
+      <p class="subtitle">Click buildings to light them up, summon Droids, or play the Candy Rush mini-game.</p>
+    </div>
+
+    <div class="hud-right">
+      <div class="cheer-box">
+        <div class="cheer-label">
+          <span>Village Cheer</span>
+          <span id="cheer-pct">0%</span>
+        </div>
+        <div class="cheer-bar">
+          <div id="cheer-fill" class="cheer-fill"></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="btn-game" class="btn btn-primary">Start Candy Rush</button>
+        <button id="btn-snow" class="btn">Blizzard: Off</button>
+        <button id="btn-sound" class="btn">Sound: On</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div id="toast" class="toast" role="status" aria-live="polite">Welcome to Gingerbread Village! Click any house to explore.</div>
+
+    <!-- Festive Moon & Stars -->
+    <div class="moon" title="Click for starlight!" id="moon"></div>
+
+    <!-- Grand Christmas Tree (lights up at 100% Cheer or click) -->
+    <div class="grand-tree" id="grand-tree" title="Grand Guildmas Tree">
+      <div class="tree-star">★</div>
+      <div class="tree-tier tier-1"></div>
+      <div class="tree-tier tier-2"></div>
+      <div class="tree-tier tier-3"></div>
+      <div class="tree-trunk"></div>
+      <div class="tree-lights" id="tree-lights"></div>
+    </div>
+
+    <!-- Village Ground & Buildings -->
+    <section class="village" aria-label="Interactive Gingerbread Village">
+      <article class="building house-bakery" data-name="Icing Bakery" data-note="Fresh peppermint frosting & warm gingerbread!">
+        <div class="chimney"><span class="smoke"></span></div>
+        <div class="roof"><div class="icing-trim"></div></div>
+        <div class="walls">
+          <div class="window w1"></div>
+          <div class="window w2"></div>
+          <div class="door"></div>
+        </div>
+        <span class="label">Icing Bakery</span>
+      </article>
+
+      <article class="building house-depot" data-name="Droid Depot" data-note="Deploying helper Droids to clear the snow!">
+        <div class="beacon"></div>
+        <div class="roof"><div class="icing-trim"></div></div>
+        <div class="walls">
+          <div class="window w1"></div>
+          <div class="garage-door">DROID</div>
+        </div>
+        <span class="label">Droid Depot</span>
+      </article>
+
+      <article class="building house-tower" data-name="Candy Cane Tower" data-note="Peppermint lighthouse guiding the Droid Express!">
+        <div class="tower-top"></div>
+        <div class="tower-body">
+          <div class="window w1"></div>
+          <div class="window w2"></div>
+        </div>
+        <span class="label">Candy Tower</span>
+      </article>
+
+      <article class="building house-factory" data-name="Santa's Factory HQ" data-note="12 Days of Guildmas · All Droids online!">
+        <div class="chimney"><span class="smoke"></span></div>
+        <div class="chimney c2"><span class="smoke"></span></div>
+        <div class="roof"><div class="icing-trim"></div></div>
+        <div class="walls">
+          <div class="window w1"></div>
+          <div class="window w2"></div>
+          <div class="window w3"></div>
+          <div class="door"></div>
+        </div>
+        <span class="label">Factory HQ</span>
+      </article>
+
+      <article class="building house-cocoa" data-name="Hot Cocoa Stand" data-note="Extra marshmallows for every builder!">
+        <div class="awning"></div>
+        <div class="walls">
+          <div class="counter">☕</div>
+        </div>
+        <span class="label">Cocoa Stand</span>
+      </article>
+    </section>
+
+    <!-- Patrolling Droids container -->
+    <div id="droids-layer" class="droids-layer" aria-hidden="true"></div>
+
+    <!-- Falling Treats Mini-Game Layer -->
+    <div id="treats-layer" class="treats-layer"></div>
+
+    <!-- Droid Express Viaduct & Train -->
+    <div class="viaduct">
+      <div class="track"></div>
+      <div id="train" class="train" title="Click the Droid Express!">
+        <div class="car caboose">🎁</div>
+        <div class="car coach">🎄</div>
+        <div class="car engine">
+          <span class="headlight"></span>
+          <span class="engine-badge">DROID EXPRESS</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Built for <strong>12 Days of Guildmas · Stop O</strong></span>
+    <span id="stats">Lit: 0/5 · Treats Caught: 0</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
