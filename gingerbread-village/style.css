@@ -142,13 +142,12 @@ body {
   border: 1px solid rgba(255, 90, 0, 0.45);
   color: var(--icing);
   padding: 0.45rem 1rem;
-  border-radius: 999px;
+  border-radius: 14px;
   font-size: 0.85rem;
+  text-align: center;
+  line-height: 1.35;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  white-space: nowrap;
-  max-width: 92vw;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  max-width: min(92vw, 520px);
 }
 
 .moon {

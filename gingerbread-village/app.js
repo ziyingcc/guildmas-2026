@@ -77,10 +77,10 @@
     treeLights.appendChild(b);
   }
 
-  // Building interactions
+  // Building interactions (mouse + keyboard accessible)
   const notes = [523.25, 587.33, 659.25, 783.99, 880.0];
   document.querySelectorAll(".building").forEach((el, idx) => {
-    el.addEventListener("click", () => {
+    const activateBuilding = () => {
       const name = el.dataset.name;
       const note = el.dataset.note;
       const firstTime = !el.classList.contains("lit");
@@ -99,6 +99,16 @@
         droid.style.animationDuration = `${9 + Math.random() * 6}s`;
         droid.style.animationDelay = `${-Math.random() * 5}s`;
         droidsLayer.appendChild(droid);
+      }
+    };
+
+    el.tabIndex = 0;
+    el.setAttribute("role", "button");
+    el.addEventListener("click", activateBuilding);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        activateBuilding();
       }
     });
   });
